@@ -1,38 +1,709 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --border: #e6edf3;
+  --accent: #4f46e5;
+  --danger: #dc2626;
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body,
+html,
+#root {
+  height: 100%;
+  margin: 0;
 }
 
-.App-header {
-  background-color: #282c34;
+.app-root {
   min-height: 100vh;
+  background: var(--bg);
+  color: #0f172a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.top-bar {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.labels-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.label-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-summary-name {
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.label-summary-count {
+  color: var(--muted);
+}
+
+.sep {
+  color: #cbd5e1;
+}
+
+.past-due {
+  color: var(--muted);
+}
+
+.past-due-count {
+  color: var(--danger);
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-wrapper {
+  position: relative;
+}
+
+.input {
+  padding: 8px 36px 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 6px;
+  width: 280px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  color: #94a3b8;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.12);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.board-wrap {
+  overflow-x: auto;
+}
+
+.board {
+  display: flex;
+  gap: 24px;
+}
+
+.column {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.column-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.column-count {
+  color: var(--muted);
+}
+
+.column-body {
+  min-height: 300px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card-remove {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #94a3b8;
+}
+
+.card-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-badge {
+  display: inline-block;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.priority-pill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fbfdff;
+  color: #475569;
+}
+
+.card-right {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.due-past {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.add-task {
+  margin-top: 6px;
+}
+
+.footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.modal-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 40;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 900px;
+  background: var(--card);
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.textarea {
+  min-height: 90px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.confirm-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+}
+
+.confirm-card {
+  width: 320px;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.confirm-message {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.card-skeleton {
+  background: #fff;
+}
+
+.s-line {
+  height: 10px;
+  background: #eef2f7;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.s-line-lg {
+  width: 60%;
+}
+
+.s-line-sm {
+  width: 80%;
+}
+
+@media (max-width: 800px) {
+  .board {
+    gap: 12px;
+  }
+
+  .column {
+    width: 300px;
+  }
+
+  .input {
+    width: 180px;
+  }
+}
+
+/* ===== dark mode overrides ===== */
+.app-root.dark {
+  /* رنگ‌های پایه برای دارک مود */
+  --bg: #0b1220;
+  /* صفحه پس‌زمینه */
+  --card: #071126;
+  /* کارت‌ها و پنل‌ها */
+  --muted: #9aa4b2;
+  /* متن‌های کم‌رنگ */
+  --border: #1f2937;
+  /* کادرها */
+  --accent: #7c83ff;
+  /* دکمه‌های اصلی / آکسانت */
+  --danger: #fb7185;
+  /* هشدار/دلیت */
+  --shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  /* سایه‌ها تیره‌تر */
+  color: #e6eef8;
+  /* متن اصلی در ریشه */
+  background: var(--bg);
+}
+
+/* چند قاعده‌ی اضافی که ممکن است لازم باشند */
+.app-root.dark .input,
+.app-root.dark .select,
+.app-root.dark .textarea,
+.app-root.dark .modal-card,
+.app-root.dark .confirm-card,
+.app-root.dark .card {
+  background: var(--card);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.app-root.dark .app-title {
+  color: #e6eef8;
+}
+
+.app-root.dark .label-summary-name {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+
+.app-root.dark .priority-pill {
+  background: rgba(255, 255, 255, 0.02);
+  color: #cbd5e1;
+}
+
+.app-root.dark .card-desc,
+.app-root.dark .card-right,
+.app-root.dark .label-badge,
+.app-root.dark .label-summary-count {
+  color: var(--muted);
+}
+
+/* دکمه‌ها */
+.app-root.dark .btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #dbeafe;
+}
+
+.app-root.dark .btn-primary {
+  background: var(--accent);
   color: white;
+  border-color: var(--accent);
 }
 
-.App-link {
-  color: #61dafb;
+.app-root.dark .btn-danger {
+  color: var(--danger);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* تایپوگرافی/متن برای modal و کارت‌ها */
+.app-root.dark .modal-card {
+  background: #071026;
+  color: #e6eef8;
+}
+
+.app-root.dark .confirm-card {
+  background: #071026;
+  color: #e6eef8;
+}
+
+/* اگر خواستی shadow کارت‌ها را ضعیف‌تر کنی */
+.app-root.dark .card {
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.6);
+}
+
+/* Add Task button: black */
+.add-task .btn {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.app-root.dark .add-task .btn {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+
+/* Sort controls */
+.sort-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* bottom bar */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  z-index: 60;
+  box-shadow: 0 -6px 20px rgba(2, 6, 23, 0.04);
+}
+
+.bottom-left,
+.bottom-center,
+.bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.label-inline {
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.filter-indicator {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* small buttons inside bottom bar */
+.bottom-bar .btn.small {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.bottom-bar .btn.small.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* push dark button to far right */
+.bottom-right {
+  margin-left: auto;
+}
+
+/* ensure board content doesn't hide behind bottom bar */
+.board-wrap {
+  padding-bottom: 80px;
+}
+
+/* dark mode adjustments for bottom bar */
+.app-root.dark .bottom-bar {
+  background: #071026;
+  border-top-color: rgba(255, 255, 255, 0.04);
+}
+
+.app-root.dark .filter-indicator {
+  color: #9aa4b2;
+}
+
+.app-root.dark .bottom-bar .btn {
+  color: #e6eef8;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+
+/* Add Task button: black */
+.add-task.btn {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.add-task .btn {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.app-root.dark .add-task .btn {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* Sort controls */
+.sort-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Filter-row buttons styling */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-row .label-inline {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.filter-row .btn.small {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.filter-row .btn.small.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ensure board content has comfortable bottom padding (no bottom bar anymore) */
+.board-wrap {
+  padding-bottom: 24px;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-icon.small {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0 5px;
+}
+
+.btn-icon.small:hover {
+  color: #ff4d4d;
+}
+
+.add-column-placeholder {
+  background: rgba(0, 0, 0, 0.05);
+  border: 2px dashed #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 280px;
 }
